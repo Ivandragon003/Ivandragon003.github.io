@@ -3,6 +3,8 @@ export type AppId = 'mivumi' | 'intempo' | 'chain'
 const G = 'https://github.com/Ivandragon003/', P = 'https://play.google.com/store/apps/details?id='
 export const internship: Item = { name: 'Infocube, full stack developer', text: 'Tirocinio da aprile a luglio 2026: un sistema che genera documenti partendo da template, con supporto AI per crearli ed estrarli.', tech: 'React, NestJS, TypeScript' }
 export const university: Item[] = [
+  { name: 'AriaOra Napoli', text: 'Confronta le previsioni sulla qualità dell’aria con le misure delle centraline di Napoli e provincia. Progetto di gruppo.', tech: 'React, FastAPI, PostgreSQL, MQTT, Docker' },
+  { name: 'Neural', text: 'Una rete neurale scritta da zero che riconosce cifre scritte a mano. Progetto di gruppo.', tech: 'Python, NumPy' },
   { name: 'BugBoard26', text: 'Piattaforma per segnalare e seguire i bug di un progetto, con accesso tramite JWT.', tech: 'Spring Boot, React, JUnit 5', url: G + 'BugBoard26' },
   { name: 'RegexRiddle', text: 'Sfide da creare e risolvere con le espressioni regolari.', tech: 'Angular, NestJS, PostgreSQL, Docker', url: G + 'REGEXRIDDLE' },
   { name: 'UninaFoodLab', text: 'Gestione di corsi di cucina e chef.', tech: 'Java, JavaFX, PostgreSQL, Docker', url: G + 'UninaFoodLab' },

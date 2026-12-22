@@ -28,5 +28,5 @@ apri(tabs[0])
   let last = 0; const top = document.getElementById('percorso')
   const loop = (n) => { requestAnimationFrame(loop); const dt = Math.min(0.05, (n - last) / 1000); if (n - last < 30) return; last = n; if (top.getBoundingClientRect().bottom < innerHeight) draw(n / 1000, dt * 1) }
   size(); addEventListener('resize', size); if (!calm) requestAnimationFrame(loop)
-  if (!calm) { const o = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('su'); o.unobserve(e.target) } }), { rootMargin: '0px 0px -8% 0px' }); document.querySelectorAll('.app-text,.shots img,.carte li,.gruppo,main section>h2,.contatti>div,.contatti li').forEach((el) => { el.classList.add('entra'); if (el.matches('.shots img')) el.style.transitionDelay = [...el.parentNode.children].indexOf(el) * 90 + 'ms'; o.observe(el) }) }
+  if (!calm) { const o = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('su'); o.unobserve(e.target) } }), { rootMargin: '0px 0px -8% 0px' }); document.querySelectorAll('.app-text,.shots img,.carte li,.basi,main section>h2,.contatti>div,.contatti li').forEach((el) => { el.classList.add('entra'); if (el.matches('.shots img')) el.style.transitionDelay = [...el.parentNode.children].indexOf(el) * 90 + 'ms'; o.observe(el) }) }
 }

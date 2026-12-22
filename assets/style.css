@@ -96,7 +96,14 @@ footer{background:#10302b;color:#f6efe2;margin-top:clamp(80px,10vw,136px);paddin
 .carte li{display:flex;flex-direction:column;gap:12px;padding:28px;border-radius:16px;background:#101830e0;box-shadow:inset 0 0 0 1px var(--line);transition:transform .25s,box-shadow .25s}.carte li:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1px #ffb76599}
 .carte h4{font:600 1.5rem/1.15 Bricolage,sans-serif}.carte .stack{margin-top:auto;padding-top:6px}.carte a{min-height:44px;display:inline-flex;align-items:center;width:max-content;color:#ffb765;font-weight:600}.carte .privato{min-height:44px;display:flex;align-items:center;color:var(--muted)}
 .intro-c{margin-top:18px;font-size:1.125rem;color:var(--muted);max-width:52ch}
-.gruppo{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:12px 24px;padding-block:26px;border-top:1px solid var(--line)}.intro-c+.gruppo{margin-top:36px}
-.gruppo h3{font-size:1.3rem;padding-top:9px}.gruppo ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px}
-.gruppo li{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 16px;border-radius:12px;background:#121a2e;box-shadow:inset 0 0 0 1px var(--line);font-weight:500;transition:color .2s,box-shadow .2s}.gruppo li:hover{color:#ffb765;box-shadow:inset 0 0 0 1px #ffb76599}.gruppo svg{width:20px;height:20px;fill:currentColor}
-@media(max-width:860px){.gruppo{grid-template-columns:minmax(0,1fr)}.schede{width:100%}.schede button{flex:1;padding:0 8px;font-size:.9375rem}.gruppo li{padding:0 12px}}
+#competenze h3{margin-top:56px;font-size:1.5rem}
+.lapilli{list-style:none;padding:0;margin-top:26px;display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:26px 14px}
+.lapilli li{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;font-weight:500;line-height:1.2}
+.lapilli img{box-sizing:content-box;width:44px;height:44px;padding:29px;border-radius:50%;background:radial-gradient(circle at 50% 118%,#ff8a3c9c,#ff8a3c1f 46%,transparent 62%),radial-gradient(circle at 36% 26%,#2b3656,#111830 72%);box-shadow:inset 0 -2px 3px #ffb76580,inset 0 1px 1px #ffffff24,0 14px 30px #0007;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.lapilli li:hover img{transform:translateY(-8px) scale(1.06);box-shadow:inset 0 -3px 5px #ffb765,inset 0 1px 1px #ffffff3d,0 12px 44px #ff7a2866}
+.lapilli li{animation:galleggia 6s ease-in-out infinite alternate}.lapilli li:nth-child(3n+1){animation-delay:-2s}.lapilli li:nth-child(3n+2){animation-delay:-4.2s;animation-duration:7.4s}.lapilli li:nth-child(4n){animation-duration:8.3s}
+@keyframes galleggia{from{translate:0 -4px}to{translate:0 5px}}
+.chiaro-logo{color:#fff}.lapilli .chiaro-logo{filter:none}
+.basi{list-style:none;padding:0;margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}.basi li{padding:12px 20px;border-radius:999px;background:#121a2e;box-shadow:inset 0 0 0 1px var(--line);font-weight:500}
+@media(max-width:860px){.schede{width:100%}.schede button{flex:1;padding:0 8px;font-size:.9375rem}.lapilli{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 8px}.lapilli img{width:36px;height:36px;padding:25px}.lapilli li{font-size:.9375rem}}
+@media(prefers-reduced-motion:reduce){.lapilli li{animation:none}}
