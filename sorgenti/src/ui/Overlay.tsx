@@ -13,7 +13,7 @@ export function Overlay() {
     <>
       <div className={'ui' + (s.open ? ' off' : '') + (s.chapter === 'finale' ? ' end' : '')} inert={!!s.open}>
         <div className={'cap' + (s.moving ? ' wait' : '')} aria-live="polite">{c.years && <p className="anni">{c.years}</p>}<h2>{c.title}</h2><p>{c.line}</p>{c.action && <button className="main" onClick={() => s.show(c.id as 'laurea' | 'ai')}>{c.action}</button>}{c.id === 'finale' && <div className="azioni"><a className="main" href="#progetti">Tutti i progetti</a><button className="main vuoto" onClick={() => s.goTo('stanza')}>Rivivi il percorso</button></div>}</div>
-        <div className="alto" role="navigation" aria-label="Principale"><a href="#lavori">App</a><a href="#progetti">Progetti</a><a href="#contatti">Contatti</a></div>
+        <div className="alto" role="navigation" aria-label="Principale"><a href="#lavori">App</a><a href="#progetti">Progetti</a><a href="#competenze">Competenze</a><a href="#contatti">Contatti</a></div>
         <nav aria-label="Percorso">
           {s.moving && <button className="skip" onClick={s.skipMove}>Salta animazione</button>}
           <ol>{chapters.map((x, n) => <li key={x.id}><button aria-current={n === i ? 'step' : undefined} onClick={() => s.goTo(x.id)}>{x.tab}</button></li>)}</ol>

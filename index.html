@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="it">
+<html lang="it" class="notte">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -14,7 +14,7 @@
 <link rel="preload" href="./assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./assets/style.css">
 <noscript><style>.flat{display:flex!important}</style></noscript>
-  <script type="module" crossorigin src="./assets/index-DuIJ65Ci.js"></script>
+  <script type="module" crossorigin src="./assets/index-BLxV1iKw.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-B91yYqAS.css">
 </head>
 <body>
@@ -42,9 +42,14 @@
   </div>
 </section>
 
-<section class="wrap" id="app">
-  <h2>App su Google Play</h2>
-
+<section class="wrap" id="progetti">
+  <h2>Progetti</h2>
+  <div class="schede" role="tablist" aria-label="Tipo di progetto">
+    <button type="button" role="tab" id="t-app" aria-controls="p-app" aria-selected="true">App pubblicate</button>
+    <button type="button" role="tab" id="t-per" aria-controls="p-per" aria-selected="false" tabindex="-1">Personali</button>
+    <button type="button" role="tab" id="t-uni" aria-controls="p-uni" aria-selected="false" tabindex="-1">Universitari</button>
+  </div>
+  <div role="tabpanel" id="p-app" aria-labelledby="t-app">
   <article class="app">
     <div class="app-text">
       <h3>InTempo</h3>
@@ -87,25 +92,23 @@
       <img loading="lazy" src="assets/chain-3.webp" width="600" height="1068" alt="Chain Reaction: elenco dei livelli dal 57 al 63">
     </div>
   </article>
+  </div>
+  <div role="tabpanel" id="p-per" aria-labelledby="t-per"><ul class="carte"><li><h4>VideoQuiz Studio</h4><p>Genera video quiz: propone le domande, le fa rivedere, registra la voce in locale ed esporta il video.</p><p class="stack">React, Spring Boot, Remotion, Docker</p><span class="privato">Progetto privato</span></li><li><h4>FootPredictor</h4><p>Analizza le partite di calcio, confronta probabilità e quote e simula puntate virtuali. Non usa denaro reale.</p><p class="stack">React, Node.js, TypeScript, libSQL</p><span class="privato">Progetto privato</span></li><li><h4>ITalWeb OS</h4><p>Gestionale per web agency, sviluppato in team: clienti, preventivi, creazione e manutenzione di siti per piccole e medie imprese.</p><p class="stack">Node.js</p><span class="privato">Progetto privato</span></li></ul></div>
+  <div role="tabpanel" id="p-uni" aria-labelledby="t-uni"><ul class="carte"><li><h4>BugBoard26</h4><p>Piattaforma per segnalare e seguire i bug di un progetto, con accesso tramite JWT.</p><p class="stack">Spring Boot, React, PostgreSQL, JUnit 5</p><a href="https://github.com/Ivandragon003/BugBoard26" target="_blank" rel="noopener">Codice su GitHub</a></li><li><h4>RegexRiddle</h4><p>Sfide da creare e risolvere con le espressioni regolari.</p><p class="stack">Angular, NestJS, Prisma, PostgreSQL, Docker</p><a href="https://github.com/Ivandragon003/REGEXRIDDLE" target="_blank" rel="noopener">Codice su GitHub</a></li><li><h4>UninaFoodLab</h4><p>Gestione di corsi di cucina e chef.</p><p class="stack">Java, JavaFX, PostgreSQL</p><a href="https://github.com/Ivandragon003/UninaFoodLab" target="_blank" rel="noopener">Codice su GitHub</a></li><li><h4>Forza 4</h4><p>Gioco client-server da terminale, con socket, thread e mutex.</p><p class="stack">C, Docker</p><a href="https://github.com/Ivandragon003/forza4" target="_blank" rel="noopener">Codice su GitHub</a></li><li><h4>Progetto SQL</h4><p>Database con query complesse e controlli sull’integrità dei dati.</p><p class="stack">PostgreSQL</p><a href="https://github.com/Ivandragon003/progetto-sql" target="_blank" rel="noopener">Codice su GitHub</a></li></ul></div>
 </section>
 
-<section class="wrap" id="progetti">
-  <h2>Altri progetti</h2>
-  <ul class="list">
-    <li><h3>VideoQuiz Studio</h3><p>Genera video quiz: propone le domande, le fa rivedere, registra la voce in locale ed esporta il video.</p><span class="stack">React, Spring Boot, Remotion, Docker</span></li>
-    <li><h3>ITalWeb OS</h3><p>Gestionale per web agency, sviluppato in team: clienti, preventivi, creazione e manutenzione di siti per piccole e medie imprese.</p><span class="stack">Node.js</span></li>
-    <li><h3>FootPredictor</h3><p>Analizza le partite di calcio, confronta probabilità e quote e simula puntate virtuali. Non usa denaro reale.</p><span class="stack">React, Node.js, TypeScript, libSQL</span></li>
-  </ul>
-
-  <h2 class="second">Progetti universitari</h2>
-  <ul class="list">
-    <li><h3><a href="https://github.com/Ivandragon003/BugBoard26">BugBoard26</a></h3><p>Piattaforma per segnalare e seguire i bug di un progetto, con accesso tramite JWT.</p><span class="stack">Spring Boot, React, JUnit 5</span></li>
-    <li><h3><a href="https://github.com/Ivandragon003/REGEXRIDDLE">RegexRiddle</a></h3><p>Sfide da creare e risolvere con le espressioni regolari.</p><span class="stack">Angular, NestJS, PostgreSQL, Docker</span></li>
-    <li><h3><a href="https://github.com/Ivandragon003/UninaFoodLab">UninaFoodLab</a></h3><p>Gestione di corsi di cucina e chef.</p><span class="stack">Java, JavaFX, PostgreSQL, Docker</span></li>
-    <li><h3><a href="https://github.com/Ivandragon003/forza4">Forza 4</a></h3><p>Gioco client-server da terminale, con socket e thread.</p><span class="stack">C</span></li>
-    <li><h3><a href="https://github.com/Ivandragon003/progetto-sql">Progetto SQL</a></h3><p>Database con query complesse e controlli sull’integrità dei dati.</p><span class="stack">PostgreSQL</span></li>
-  </ul>
+<section class="wrap" id="competenze">
+  <h2>Competenze</h2>
+  <p class="intro-c">Quello che ho usato nei miei progetti, nel tirocinio e all’università.</p>
+    <div class="gruppo"><h3>Linguaggi</h3><ul><li><svg aria-hidden="true"><use href="./assets/loghi.svg#l-openjdk"/></svg>Java</li><li><svg aria-hidden="true"><use href="./assets/loghi.svg#l-typescript"/></svg>TypeScript</li><li><svg aria-hidden="true"><use href="./assets/loghi.svg#l-javascript"/></svg>JavaScript</li><li><svg aria-hidden="true"><use href="./assets/loghi.svg#l-dart"/></svg>Dart</li><li><svg aria-hidden="true"><use href="./assets/loghi.svg#l-kotlin"/></svg>Kotlin</li><li><svg aria-hidden="true"><use href="./assets/loghi.svg#l-python"/></svg>Python</li><li><svg aria-hidden="true"><use href="./assets/loghi.svg#l-c"/></svg>C</li><li><svg aria-hidden="true"><use href="./assets/loghi.svg#l-cplusplus"/></svg>C++</li><li>SQL e PL/pgSQL</li><li><svg aria-hidden="true"><use href="./assets/loghi.svg#l-godotengine"/></svg>GDScript</li><li><svg aria-hidden="true"><use href="./assets/loghi.svg#l-html5"/></svg>HTML</li><li><svg aria-hidden="true"><use href="./assets/loghi.svg#l-css"/></svg>CSS</li></ul></div>
+    <div class="gruppo"><h3>Frontend e mobile</h3><ul><li><svg aria-hidden="true"><use href="./assets/loghi.svg#l-react"/></svg>React</li><li><svg aria-hidden="true"><use href="./assets/loghi.svg#l-nextdotjs"/></svg>Next.js</li><li><svg aria-hidden="true"><use href="./assets/loghi.svg#l-angular"/></svg>Angular</li><li><svg aria-hidden="true"><use href="./assets/loghi.svg#l-flutter"/></svg>Flutter</li><li><svg aria-hidden="true"><use href="./assets/loghi.svg#l-threedotjs"/></svg>Three.js</li><li>Remotion</li><li><svg aria-hidden="true"><use href="./assets/loghi.svg#l-capacitor"/></svg>Capacitor</li><li><svg aria-hidden="true"><use href="./assets/loghi.svg#l-vite"/></svg>Vite</li><li><svg aria-hidden="true"><use href="./assets/loghi.svg#l-android"/></svg>Android</li></ul></div>
+    <div class="gruppo"><h3>Backend</h3><ul><li><svg aria-hidden="true"><use href="./assets/loghi.svg#l-springboot"/></svg>Spring Boot</li><li><svg aria-hidden="true"><use href="./assets/loghi.svg#l-springsecurity"/></svg>Spring Security</li><li><svg aria-hidden="true"><use href="./assets/loghi.svg#l-nestjs"/></svg>NestJS</li><li><svg aria-hidden="true"><use href="./assets/loghi.svg#l-nodedotjs"/></svg>Node.js</li><li>API REST</li><li><svg aria-hidden="true"><use href="./assets/loghi.svg#l-jsonwebtokens"/></svg>Autenticazione JWT</li><li><svg aria-hidden="true"><use href="./assets/loghi.svg#l-hibernate"/></svg>JPA e Hibernate</li><li><svg aria-hidden="true"><use href="./assets/loghi.svg#l-cloudflareworkers"/></svg>Cloudflare Workers</li></ul></div>
+    <div class="gruppo"><h3>Database</h3><ul><li><svg aria-hidden="true"><use href="./assets/loghi.svg#l-postgresql"/></svg>PostgreSQL</li><li><svg aria-hidden="true"><use href="./assets/loghi.svg#l-mysql"/></svg>MySQL</li><li><svg aria-hidden="true"><use href="./assets/loghi.svg#l-sqlite"/></svg>SQLite</li><li><svg aria-hidden="true"><use href="./assets/loghi.svg#l-prisma"/></svg>Prisma</li><li><svg aria-hidden="true"><use href="./assets/loghi.svg#l-supabase"/></svg>Supabase</li></ul></div>
+    <div class="gruppo"><h3>Test e qualità</h3><ul><li><svg aria-hidden="true"><use href="./assets/loghi.svg#l-junit5"/></svg>JUnit 5</li><li>Mockito</li><li><svg aria-hidden="true"><use href="./assets/loghi.svg#l-jest"/></svg>Jest</li><li>Playwright</li><li><svg aria-hidden="true"><use href="./assets/loghi.svg#l-testinglibrary"/></svg>Testing Library</li><li><svg aria-hidden="true"><use href="./assets/loghi.svg#l-vitest"/></svg>Vitest</li><li><svg aria-hidden="true"><use href="./assets/loghi.svg#l-sonarqubecloud"/></svg>Sonar</li></ul></div>
+    <div class="gruppo"><h3>Strumenti</h3><ul><li><svg aria-hidden="true"><use href="./assets/loghi.svg#l-git"/></svg>Git</li><li><svg aria-hidden="true"><use href="./assets/loghi.svg#l-github"/></svg>GitHub</li><li><svg aria-hidden="true"><use href="./assets/loghi.svg#l-gitlab"/></svg>GitLab</li><li><svg aria-hidden="true"><use href="./assets/loghi.svg#l-docker"/></svg>Docker</li><li><svg aria-hidden="true"><use href="./assets/loghi.svg#l-githubactions"/></svg>GitHub Actions</li><li><svg aria-hidden="true"><use href="./assets/loghi.svg#l-apachemaven"/></svg>Maven</li><li><svg aria-hidden="true"><use href="./assets/loghi.svg#l-godotengine"/></svg>Godot</li></ul></div>
+    <div class="gruppo"><h3>Basi di informatica</h3><ul><li>Algoritmi e strutture dati</li><li>Programmazione a oggetti</li><li>Progettazione di basi di dati</li><li>Processi, thread e mutex</li><li>Socket e reti</li><li>Pattern e architetture modulari</li></ul></div>
 </section>
+
 
 </main>
 

@@ -7,9 +7,14 @@ copia.addEventListener('click', async () => {
   copia.textContent = 'Copiato'
 })
 
-// anteprima della parte bassa in stile notte: ?notte
-if (new URLSearchParams(location.search).has('notte')) {
-  document.documentElement.classList.add('notte')
+// schede dei progetti: click, frecce della tastiera e link diretti
+const tabs = [...document.querySelectorAll('[role=tab]')], panel = (t) => document.getElementById(t.getAttribute('aria-controls'))
+const apri = (t, focus) => { tabs.forEach((o) => { const on = o === t; o.setAttribute('aria-selected', on); o.tabIndex = on ? 0 : -1; panel(o).hidden = !on }); if (focus) t.focus() }
+tabs.forEach((t, i) => { t.addEventListener('click', () => apri(t)); t.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); e.stopPropagation(); apri(tabs[(i + d + tabs.length) % tabs.length], true) } }) })
+apri(tabs[0])
+
+// cielo del finale che continua per tutta la pagina
+{
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, c = document.createElement('canvas'), x = c.getContext('2d'); c.className = 'cielo'; c.setAttribute('aria-hidden', 'true'); document.body.prepend(c)
   let W, H, D, stars = [], sparks = []
   const spark = (y) => ({ x: Math.random() * W, y: y ?? H + 10, v: 9 + Math.random() * 20, r: 0.6 + Math.random() * 1.4, p: Math.random() * 9, l: 0.35 + Math.random() * 0.5 })
@@ -23,5 +28,5 @@ if (new URLSearchParams(location.search).has('notte')) {
   let last = 0; const top = document.getElementById('percorso')
   const loop = (n) => { requestAnimationFrame(loop); const dt = Math.min(0.05, (n - last) / 1000); if (n - last < 30) return; last = n; if (top.getBoundingClientRect().bottom < innerHeight) draw(n / 1000, dt * 1) }
   size(); addEventListener('resize', size); if (!calm) requestAnimationFrame(loop)
-  if (!calm) { const o = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('su'); o.unobserve(e.target) } }), { rootMargin: '0px 0px -8% 0px' }); document.querySelectorAll('.app-text,.shots img,.list li,main section>h2,.contatti>div,.contatti li').forEach((el) => { el.classList.add('entra'); if (el.matches('.shots img')) el.style.transitionDelay = [...el.parentNode.children].indexOf(el) * 90 + 'ms'; o.observe(el) }) }
+  if (!calm) { const o = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('su'); o.unobserve(e.target) } }), { rootMargin: '0px 0px -8% 0px' }); document.querySelectorAll('.app-text,.shots img,.carte li,.gruppo,main section>h2,.contatti>div,.contatti li').forEach((el) => { el.classList.add('entra'); if (el.matches('.shots img')) el.style.transitionDelay = [...el.parentNode.children].indexOf(el) * 90 + 'ms'; o.observe(el) }) }
 }
