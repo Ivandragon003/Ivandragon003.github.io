@@ -25,7 +25,7 @@ export async function loadRoom(gl: THREE.WebGLRenderer, scene3: THREE.Scene, cam
     if (n.startsWith('luce_')) { t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.generateMipmaps = n.startsWith('luce_libri'); if (!t.generateMipmaps) t.minFilter = THREE.LinearFilter }
     t.needsUpdate = true; T.set(n, t); done++; tick()
   })
-  const gltf = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(B + 'stanza.glb', (e) => { if (e.total) { glb = e.loaded / e.total; tick() } })
+  const gltf = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(B + 'stanza.glb', (e) => { if (e.total) { glb = Math.min(1, e.loaded / e.total); tick() } })
   const env = reflections(gl)
   const [g, e] = await Promise.all([gltf, env, ...texs]); scene3.environment = e
   const baked = (g: string): Light => ({ tex: K.map((k) => T.get(`luce_${g}_${k}`)!) as Light['tex'], range: K.map((k) => man.luci[`${g}_${k}`]) as Light['range'] })
