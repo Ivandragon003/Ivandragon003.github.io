@@ -107,3 +107,12 @@ footer{background:#10302b;color:#f6efe2;margin-top:clamp(80px,10vw,136px);paddin
 .basi{list-style:none;padding:0;margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}.basi li{padding:12px 20px;border-radius:999px;background:#121a2e;box-shadow:inset 0 0 0 1px var(--line);font-weight:500}
 @media(max-width:860px){.schede{width:100%}.schede button{flex:1;padding:0 8px;font-size:.9375rem}.lapilli{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 8px}.lapilli img{width:36px;height:36px;padding:25px}.lapilli li{font-size:.9375rem}}
 @media(prefers-reduced-motion:reduce){.lapilli li{animation:none}}
+.libero{display:flex;align-items:center;gap:12px;width:max-content;max-width:100%;padding:11px 20px;border-radius:999px;background:#0f2a24;box-shadow:inset 0 0 0 1px #3ecf9a66;color:#c9f5e3;font-weight:600;line-height:1.3}
+.libero::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:#3ecf9a;animation:pulsa 2.4s ease-out infinite}@keyframes pulsa{from{box-shadow:0 0 0 0 #3ecf9a80}70%,to{box-shadow:0 0 0 11px #3ecf9a00}}
+.presenta{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);gap:28px 56px;align-items:end;margin-top:30px}.presenta h2{font-size:clamp(2.5rem,5.4vw,4.75rem);line-height:1}
+.presenta p{font-size:1.1875rem;line-height:1.55;max-width:46ch}.presenta p+p{margin-top:16px}.presenta .actions{margin-top:28px}.presenta .ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px currentColor}
+main>#chi-sono{padding-bottom:clamp(72px,10vw,136px)!important}
+.lavoro{list-style:none;padding:0;margin-top:40px}.lavoro li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:8px 24px;padding-block:32px;border-top:1px solid var(--line)}
+.lavoro .quando{color:#ffb765;font-weight:600;font-size:1.125rem;padding-top:3px}.lavoro .dove{margin-top:6px;font-weight:600}.lavoro div p:not(.dove){margin-top:12px;max-width:62ch}
+@media(max-width:860px){.presenta,.lavoro li{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.libero::before{animation:none}}
