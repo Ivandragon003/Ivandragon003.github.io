@@ -38,12 +38,12 @@ export function Eruption({ room }: { room: Room }) {
     tl.current?.kill()
     if (chapter !== 'finale') { inside(false); setOn(false); fx.e.value = 0; fx.burn.value = 0; paint.video.pause(); fly.current.forEach((f) => (f.q = 0)); rig.shake = 0; return }
     setOn(true); paint.video.currentTime = 0; paint.video.play().catch(() => {})
-    const a = aim(PORTAL), b = aim(end), o = { t: 0, u: 0 }, from = { pos: rig.pos.clone(), yaw: rig.yaw, pitch: rig.pitch, fov: rig.fov }, yaw = near(from.yaw, a.yaw)
+    const a = aim(PORTAL), b = aim(end), o = { t: 0, u: 0 }, from = { pos: rig.pos.clone(), yaw: rig.yaw, pitch: rig.pitch, fov: rig.fov, tall: rig.tall }, yaw = near(from.yaw, a.yaw)
     const p1 = new THREE.QuadraticBezierCurve3(from.pos, from.pos.clone().lerp(vec(PORTAL.pos), 0.5).add(new THREE.Vector3(0, 0.12, 0.35)), vec(PORTAL.pos)), p2 = new THREE.CatmullRomCurve3([vec(PORTAL.pos), new THREE.Vector3(k.c.x, k.c.y - 0.02, 0.2), vec(end.pos)], false, 'centripetal'), L = THREE.MathUtils.lerp
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
     const T = gsap.timeline({ onComplete: () => useStory.getState().arrived() })
     // 1. ci si mette davanti al quadro mentre la stanza si spegne: la tela resta ferma
-    T.to(o, { t: 1, duration: 2, ease: 'power2.inOut', onUpdate: () => { p1.getPoint(o.t, rig.pos); rig.yaw = L(from.yaw, yaw, o.t); rig.pitch = L(from.pitch, a.pitch, o.t); rig.fov = L(from.fov, PORTAL.fov, o.t) } }, 0)
+    T.to(o, { t: 1, duration: 2, ease: 'power2.inOut', onUpdate: () => { p1.getPoint(o.t, rig.pos); rig.yaw = L(from.yaw, yaw, o.t); rig.pitch = L(from.pitch, a.pitch, o.t); rig.fov = L(from.fov, PORTAL.fov, o.t); rig.tall = L(from.tall, 0.62, o.t) } }, 0)
       // 2. solo quando si e' fermi davanti, la tela prende fuoco dal cratere
       .to(fx.burn, { value: 1, duration: 2.1, ease: 'power1.in' }, 2.15).to(fx.e, { value: 0.8, duration: 1.4 }, 2.3).to(rig, { shake: 0.3, duration: 1 }, 2.6)
       // 3. si attraversa la cornice

@@ -3,11 +3,11 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
 import { bakedFlat, bakedMaterial, type Light, type MatDef } from '../../engine/lighting/baked'
 import { light } from '../../engine/lighting/mood'
-import { drawNetwork } from '../ArtificialIntelligence/drawNetwork'
+import { createRecognizer } from '../ArtificialIntelligence/Recognizer'
 interface Manifest { materiali: Record<string, MatDef>; luci: Record<string, number>; vertici: Record<'n' | 'l' | 'v', number> }
 const K = ['n', 'l', 'v'] as const
 const B = import.meta.env.BASE_URL
-export interface Room { scene: THREE.Group; painting: THREE.Mesh; cover: THREE.Material; screens: THREE.Mesh[]; bulb: THREE.Vector3 }
+export interface Room { scene: THREE.Group; painting: THREE.Mesh; cover: THREE.Material; screens: THREE.Mesh[]; ai: ReturnType<typeof createRecognizer>; bulb: THREE.Vector3 }
 
 /** Scarica stanza, texture e luci riferendo l'avanzamento, poi compila tutto prima di mostrarla. */
 export async function loadRoom(gl: THREE.WebGLRenderer, scene3: THREE.Scene, cam: THREE.Camera, onProgress: (p: number) => void): Promise<Room> {
@@ -29,7 +29,7 @@ export async function loadRoom(gl: THREE.WebGLRenderer, scene3: THREE.Scene, cam
   const env = reflections(gl)
   const [g, e] = await Promise.all([gltf, env, ...texs]); scene3.environment = e
   const baked = (g: string): Light => ({ tex: K.map((k) => T.get(`luce_${g}_${k}`)!) as Light['tex'], range: K.map((k) => man.luci[`${g}_${k}`]) as Light['range'] })
-  const cache = new Map<string, THREE.Material>(), room = { scene: g.scene, screens: [] } as unknown as Room
+  const cache = new Map<string, THREE.Material>(), room = { scene: g.scene, screens: [], ai: recognizer(T.get('tela')!) } as unknown as Room
   g.scene.traverse((o) => {
     const m = o as THREE.Mesh; if (!m.isMesh) return
     const name = (m.material as THREE.Material).name.replace(/^w_/, '').replace(/\.\d+$/, ''), geo = m.geometry
@@ -40,7 +40,7 @@ export async function loadRoom(gl: THREE.WebGLRenderer, scene3: THREE.Scene, cam
     if (!mat) {
       const d = man.materiali[name]
       if (name === 'libri') mat = bakedFlat(baked('libri').tex!, baked('libri').range)
-      else if (name.startsWith('schermo')) mat = screen(T.get(d.map!)!)
+      else if (name.startsWith('schermo')) mat = screen(T.get(d.map!)!, room.ai.texture)
       else if (name === 'luce led') mat = new THREE.MeshBasicMaterial({ color: new THREE.Color(7, 5.2, 3.4) })
       else if (name === 'modern_ceiling_lamp_01_glass') mat = globe()
       else if (!d) { m.visible = false; return }
@@ -65,10 +65,11 @@ function globe() {
   }
   return m
 }
-/** monitor: il codice, che di notte diventa una rete neurale */
-function screen(code: THREE.Texture) {
-  const m = new THREE.MeshBasicMaterial({ map: code, color: new THREE.Color(0.95, 0.95, 0.95), toneMapped: false }), net = { value: drawNetwork() }
-  m.onBeforeCompile = (s) => { Object.assign(s.uniforms, { tNet: net, uAi: light.uAi }); s.fragmentShader = 'uniform sampler2D tNet; uniform float uAi;\n' + s.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\ndiffuseColor.rgb = mix( diffuseColor.rgb, texture2D( tNet, vMapUv ).rgb, uAi );') }
+const recognizer = (t: THREE.Texture) => { const i = t.image as ImageBitmap; return createRecognizer(i, i.width, i.height) }
+/** monitor: il codice, che di notte diventa una rete neurale al lavoro */
+function screen(code: THREE.Texture, net: THREE.Texture) {
+  const m = new THREE.MeshBasicMaterial({ map: code, color: new THREE.Color(0.95, 0.95, 0.95), toneMapped: false }), ai = { value: net }
+  m.onBeforeCompile = (s) => { Object.assign(s.uniforms, { tNet: ai, uAi: light.uAi }); s.fragmentShader = 'uniform sampler2D tNet; uniform float uAi;\n' + s.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\ndiffuseColor.rgb = mix( diffuseColor.rgb, texture2D( tNet, vMapUv ).rgb, uAi );') }
   return m
 }
 async function reflections(gl: THREE.WebGLRenderer) {

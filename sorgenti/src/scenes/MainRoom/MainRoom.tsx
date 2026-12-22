@@ -3,7 +3,6 @@ import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { light, setMood, sky } from '../../engine/lighting/mood'
 import { chapters } from '../../story/chapters'
-import { Neural } from '../ArtificialIntelligence/Neural'
 import { Eruption, world } from '../Eruption/Eruption'
 import { loadRoom, type Room } from './loadRoom'
 import { useStory } from '../../story/storyStore'
@@ -13,7 +12,7 @@ export function MainRoom() {
   const { gl, scene, camera } = useThree(), [room, setRoom] = useState<Room>()
   useEffect(() => {
     let live = true; const S = useStory.getState()
-    loadRoom(gl, scene, camera, S.setProgress).then((r) => { if (live) { setRoom(r); S.setReady() } }, (e) => { console.error(e); S.setError() })
+    loadRoom(gl, scene, camera, S.setProgress).then((r) => { if (live) { setRoom(r); if (location.search.includes('misura')) (window as any).__ai = r.ai; S.setReady() } }, (e) => { console.error(e); S.setError() })
     return () => { live = false }
   }, [gl, scene, camera])
   const chapter = useStory((s) => s.chapter), group = useRef<THREE.Group>(null), pane = useRef<THREE.MeshBasicMaterial>(null)
@@ -22,7 +21,7 @@ export function MainRoom() {
   return (
     <>
       <group ref={group}><mesh position={[-4.6, 1.7, 3]} rotation-y={Math.PI / 2}><planeGeometry args={[9, 6]} /><meshBasicMaterial ref={pane} /></mesh>
-      {room && <><primitive object={room.scene} /><Hot room={room} /><Glow at={room.bulb} /><Dust /><Neural /></>}</group>
+      {room && <><primitive object={room.scene} /><Hot room={room} /><Glow at={room.bulb} /><Dust /><Ai room={room} /></>}</group>
       {room && <Eruption room={room} />}
     </>
   )
@@ -30,6 +29,12 @@ export function MainRoom() {
 function Hot({ room }: { room: Room }) {
   const chapter = useStory((s) => s.chapter)
   return <>{room.screens.map((m) => <InteractiveObject key={m.uuid} target={m} chapters={['laurea', 'ai']} onSelect={() => useStory.getState().show(chapter === 'ai' ? 'ai' : 'laurea')} />)}<InteractiveObject target={room.painting} chapters={['ai', 'laurea', 'liceo', 'stanza']} onSelect={() => useStory.getState().goTo('finale')} /></>
+}
+/** il riconoscimento riparte da capo ogni volta che si arriva alla tappa; a scena lontana non consuma nulla */
+function Ai({ room }: { room: Room }) {
+  const t = useRef(0), last = useRef(0)
+  useFrame((_, d) => { if (light.uAi.value < 0.02) { t.current = 0; return } t.current += Math.min(d, 0.1); if (t.current - last.current > 0.033 || t.current < last.current) { last.current = t.current; room.ai.draw(t.current) } })
+  return null
 }
 /** alone della lampada a sfera */
 function Glow({ at }: { at: THREE.Vector3 }) {
