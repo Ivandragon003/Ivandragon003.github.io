@@ -116,3 +116,9 @@ main>#chi-sono{padding-bottom:clamp(72px,10vw,136px)!important}
 .lavoro .quando{color:#ffb765;font-weight:600;font-size:1.125rem;padding-top:3px}.lavoro .dove{margin-top:6px;font-weight:600}.lavoro div p:not(.dove){margin-top:12px;max-width:62ch}
 @media(max-width:860px){.presenta,.lavoro li{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.libero::before{animation:none}}
+/* un solo sfondo, fermo, per tutta la pagina: il blu di "Le app, da vicino" */
+.notte{--muted:#bcc7e6;--line:#ffffff29;--paper:#0a1338;background:#0a1338}
+.notte body{background:none}
+.notte body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(85% 95% at 66% 48%,#1b389f,#12266f 45%,#0a1338)}
+.notte .hero,.notte .hero[data-app]{background:none}
+.schede,.basi li{background:#0a133899}.carte li{background:#0a13388c}
