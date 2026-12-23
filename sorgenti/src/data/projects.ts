@@ -17,7 +17,7 @@ export const personal: Item[] = [
   { name: 'ITalWeb OS', text: 'Gestionale per web agency, sviluppato in team: clienti, preventivi, creazione e manutenzione di siti.', tech: 'Node.js' },
 ]
 export const apps: Record<AppId, Item & { shot: string; ratio: number }> = {
-  mivumi: { name: 'Mivumi', text: 'Tiene traccia di film e serie: cosa guardare, quando esce il prossimo episodio, a che punto sei arrivato.', tech: 'Flutter, API di Trakt, Cloudflare Workers', url: P + 'app.mivumi', shot: 'assets/mivumi-1.webp', ratio: 1154 / 520 },
-  intempo: { name: 'InTempo', text: 'Ricorda scadenze e rinnovi e tiene il conto di quanto paghi. Non serve un account: i dati restano sul telefono.', tech: 'Flutter, SQLite', url: P + 'com.scadenze.scadenze', shot: 'assets/intempo-1.webp', ratio: 1127 / 520 },
-  chain: { name: 'Chain Reaction: Infinity', text: 'Un puzzle che si gioca offline. Tocchi un gruppo di blocchi, il resto cade e parte la reazione.', tech: 'Godot, GDScript', url: P + 'com.ivan.chainreaction', shot: 'assets/chain-1.webp', ratio: 1068 / 600 },
+  mivumi: { name: 'Mivumi', text: 'Tiene traccia di film e serie: cosa guardare, quando esce il prossimo episodio, a che punto sei arrivato.', tech: 'Flutter, API di Trakt, Cloudflare Workers', url: P + 'app.mivumi', shot: 'assets/mivumi-1.webp?v=2', ratio: 1124 / 520 },
+  intempo: { name: 'InTempo', text: 'Ricorda scadenze e rinnovi e tiene il conto di quanto paghi. Non serve un account: i dati restano sul telefono.', tech: 'Flutter, SQLite', url: P + 'com.scadenze.scadenze', shot: 'assets/intempo-1.webp?v=2', ratio: 1127 / 520 },
+  chain: { name: 'Chain Reaction: Infinity', text: 'Un puzzle che si gioca offline. Tocchi un gruppo di blocchi, il resto cade e parte la reazione.', tech: 'Godot, GDScript', url: P + 'com.ivan.chainreaction', shot: 'assets/chain-1.webp?v=2', ratio: 1068 / 600 },
 }
