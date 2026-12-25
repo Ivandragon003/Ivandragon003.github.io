@@ -7,6 +7,11 @@ copia.addEventListener('click', async () => {
   copia.textContent = 'Copiato'
 })
 
+// certificati: si aprono in grande sopra la pagina; senza JavaScript il link apre l'immagine
+const cert = document.getElementById('attestato'), foto = cert.querySelector('img')
+document.querySelectorAll('.attestati a').forEach((a) => a.addEventListener('click', (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); foto.src = a.href; foto.alt = a.querySelector('img').alt; cert.querySelector('h2').textContent = a.dataset.titolo; cert.showModal() }))
+cert.addEventListener('click', (e) => { if (e.target === cert || e.target.closest('button')) cert.close() })
+
 // schede dei progetti: click, frecce della tastiera e link diretti
 const tabs = [...document.querySelectorAll('[role=tab]')], panel = (t) => document.getElementById(t.getAttribute('aria-controls'))
 const apri = (t, focus) => { tabs.forEach((o) => { const on = o === t; o.setAttribute('aria-selected', on); o.tabIndex = on ? 0 : -1; panel(o).hidden = !on }); if (focus) t.focus() }
@@ -28,5 +33,5 @@ apri(tabs[0])
   let last = 0; const top = document.getElementById('percorso')
   const loop = (n) => { requestAnimationFrame(loop); const dt = Math.min(0.05, (n - last) / 1000); if (n - last < 30) return; last = n; if (top.getBoundingClientRect().bottom < innerHeight) draw(n / 1000, dt * 1) }
   size(); addEventListener('resize', size); if (!calm) requestAnimationFrame(loop)
-  if (!calm) { const o = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('su'); o.unobserve(e.target) } }), { rootMargin: '0px 0px -8% 0px' }); document.querySelectorAll('.app-text,.shots img,.carte li,.basi,.lavoro li,.presenta>*,main section>h2,.contatti>div,.contatti li').forEach((el) => { el.classList.add('entra'); if (el.matches('.shots img')) el.style.transitionDelay = [...el.parentNode.children].indexOf(el) * 90 + 'ms'; o.observe(el) }) }
+  if (!calm) { const o = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('su'); o.unobserve(e.target) } }), { rootMargin: '0px 0px -8% 0px' }); document.querySelectorAll('.app-text,.shots img,.carte li,.basi,.lavoro li,.attestati li,.presenta>*,main section>h2,.contatti>div,.contatti li').forEach((el) => { el.classList.add('entra'); if (el.matches('.shots img')) el.style.transitionDelay = [...el.parentNode.children].indexOf(el) * 90 + 'ms'; o.observe(el) }) }
 }
